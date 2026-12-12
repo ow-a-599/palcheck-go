@@ -49,3 +49,13 @@ func TestCheck(t *testing.T) {
 		t.Fatalf("input was not preserved")
 	}
 }
+
+func TestCheckPunctuationOnly(t *testing.T) {
+	got := Check("...")
+	if got.Normalized != "" {
+		t.Fatalf("normalized = %q, want empty", got.Normalized)
+	}
+	if !got.Palindrome {
+		t.Fatalf("empty normalized text should be treated as a palindrome")
+	}
+}
